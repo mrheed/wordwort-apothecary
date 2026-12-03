@@ -23,6 +23,7 @@ export function brewVerdict(preview) {
   if (!preview.known) return { kind: 'unknown', text: `“${preview.word}” is not in tonight’s recipe book` };
   if (preview.used) return { kind: 'used', text: `${preview.word} was already brewed tonight` };
   if (preview.dose === 0) return { kind: 'bottle', text: `${preview.word} cures no one here: bottle it for +${preview.value.ink}` };
-  const mult = preview.dose > 1 ? ` ×${preview.dose}` : '';
-  return { kind: 'cure', text: `${DOSE_NAMES[preview.dose]}: cures ${preview.dose} → ${preview.value.total} × ${preview.dose}${mult} = +${preview.pay}` };
+  const who = preview.cured.map((p) => p.patron.name.split(' ').pop()).join(' + ');
+  const sum = preview.dose > 1 ? `${preview.value.total} × ${preview.dose} cured × ${preview.dose}` : `${preview.value.total}`;
+  return { kind: 'cure', text: `${DOSE_NAMES[preview.dose]} for ${who}: ${sum} = +${preview.pay}` };
 }

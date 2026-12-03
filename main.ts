@@ -3,7 +3,7 @@
 // with make.fun's vendored library. Outside the grader, MAKEFUN_OUTPUT_DIR replaces /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -20,7 +20,15 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
+// The judge sees the game through 3 or 4 screenshots, the first by name the cover: say so early.
+function checkScreenshots(): void {
+  const shots = readdirSync(join(repoDir, 'screenshots')).filter((n) => !n.startsWith('.')).sort();
+  if (shots.length < 3 || shots.length > 4) console.error(`main.ts: screenshots/ holds ${shots.length} images (3 to 4 wanted)`);
+  else console.log(`cover: ${shots[0]} (+${shots.length - 1} more)`);
+}
+
 function handIn(): void {
+  checkScreenshots();
   mkdirSync(join(outDir, 'screenshots'), { recursive: true });
   cpSync(join(repoDir, 'game'), join(outDir, 'game'), { recursive: true });
   cpSync(join(repoDir, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
