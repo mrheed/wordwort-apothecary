@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover-double-dose.jpg", "query": "?shot=play" },
+  { "name": "2-how-to-play.jpg", "query": "?shot=title" },
+  { "name": "3-triple-dose.jpg", "query": "?shot=triple" },
+  { "name": "4-dawn-results.jpg", "query": "?shot=end" }
+]
